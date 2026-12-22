@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEET_FIITNESS | Customer Feedback</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2014 0%, #166534 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 14px;
+      color: #1f2937;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      border-top: 6px solid #166534;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      color: #14532d;
+      font-size: 28px;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .header .subtitle {
+      color: #374151;
+      font-size: 14px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .insta-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    label.q-title {
+      display: block;
+      font-weight: 700;
+      color: #14532d;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #16a34a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 52px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      position: relative;
+      flex: 1 1 auto;
+    }
+
+    .radio-pill input {
+      display: none;
+    }
+
+    .radio-pill span {
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .radio-pill input:checked + span {
+      background: #166534;
+      color: #fff;
+      border-color: #166534;
+      font-weight: 600;
+    }
+
+    .stars {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .stars input {
+      display: none;
+    }
+
+    .stars label {
+      font-size: 30px;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .stars input:checked ~ label,
+    .stars label:hover,
+    .stars label:hover ~ label {
+      color: #f59e0b;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #15803d;
+    }
+
+    .submit-btn:disabled {
+      background: #86efac;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>JEET_FIITNESS</h1>
+      <div class="subtitle">Fitness Diet - Coronation Park | High Protein</div>
+      <a class="insta-badge" href="https://instagram.com/jeet_fiitness" target="_blank" rel="noopener noreferrer">
+        Instagram: @jeet_fiitness
+      </a>
+    </div>
+
+    <form id="reviewForm">
+      <div class="question-card">
+        <label class="q-title">Your Name *</label>
+        <input type="text" id="custName" name="Customer Name" placeholder="Apna naam likhein..." required />
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">1. Which item did you order? *</label>
+        <textarea id="itemNote" name="Item Ordered" placeholder="Item name" required></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">2. How would you rate the taste and freshness? *</label>
+        <div class="stars">
+          <input type="radio" id="star5" name="rating" value="5" required /><label for="star5">★</label>
+          <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+          <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+          <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+          <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+        </div>
+        <textarea id="tasteNote" placeholder="Taste aur freshness kaisi lagi? (optional)..."></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">3. How was the hygiene and packaging? *</label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="hygiene" value="Very clean" required />
+            <span>Very clean</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="hygiene" value="Acceptable" />
+            <span>Acceptable</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="hygiene" value="Needs improvement" />
+            <span>Needs improvement</span>
+          </label>
+        </div>
+        <textarea id="hygieneNote" placeholder="Hygiene/packaging par koi suggestion? (optional)..."></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">4. How did you find the pricing? *</label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="pricing" value="Budget-friendly" required />
+            <span>Budget-friendly</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="pricing" value="Fair" />
+            <span>Fair</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="pricing" value="Expensive" />
+            <span>Expensive</span>
+          </label>
+        </div>
+        <textarea id="pricingNote" placeholder="Pricing ke baare mein feedback (optional)..."></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">5. What is your preferred prime time for a healthy meal? *</label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="primeTime" value="Morning Fresh Slot" required />
+            <span>Morning Fresh Slot</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="primeTime" value="Evening Snack Slot" />
+            <span>Evening Snack Slot</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="primeTime" value="Both" />
+            <span>Both</span>
+          </label>
+        </div>
+        <textarea id="timeNote" placeholder="Timing se juda koi feedback (optional)..."></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">6. Would you visit us again? *</label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="visitAgain" value="Yes" required />
+            <span>Yes</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="visitAgain" value="Maybe" />
+            <span>Maybe</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="visitAgain" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+        <textarea id="visitNote" placeholder="Koi aur comment? (optional)..."></textarea>
+      </div>
+
+      <div class="question-card">
+        <label class="q-title">7. Any new vegetarian item or improvement you would suggest? (optional)</label>
+        <textarea id="suggestion" placeholder="Naya item ya improvement batayein..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Submit</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+
+    <div class="footer-note">
+      Thank you for supporting me. | @jeet_fiitness
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      const getRadio = (name) => {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : 'Not selected';
+      };
+
+      const name = document.getElementById('custName').value.trim();
+      const itemNote = document.getElementById('itemNote').value.trim();
+      const rating = getRadio('rating');
+      const tasteNote = document.getElementById('tasteNote').value.trim();
+      const hygiene = getRadio('hygiene');
+      const hygieneNote = document.getElementById('hygieneNote').value.trim();
+      const pricing = getRadio('pricing');
+      const pricingNote = document.getElementById('pricingNote').value.trim();
+      const primeTime = getRadio('primeTime');
+      const timeNote = document.getElementById('timeNote').value.trim();
+      const visitAgain = getRadio('visitAgain');
+      const visitNote = document.getElementById('visitNote').value.trim();
+      const suggestion = document.getElementById('suggestion').value.trim();
+
+      const payload = {
+        _subject: `New Review for JEET_FIITNESS from ${name}`,
+        "Customer Name": name,
+        "1. Item Ordered": itemNote,
+        "2. Taste & Freshness": `${rating}/5 Stars${tasteNote ? ` (${tasteNote})` : ''}`,
+        "3. Hygiene & Packaging": `${hygiene}${hygieneNote ? ` (${hygieneNote})` : ''}`,
+        "4. Pricing": `${pricing}${pricingNote ? ` (${pricingNote})` : ''}`,
+        "5. Preferred Time": `${primeTime}${timeNote ? ` (${timeNote})` : ''}`,
+        "6. Visit Again?": `${visitAgain}${visitNote ? ` (${visitNote})` : ''}`,
+        "7. Suggestion": suggestion || 'None'
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusMsg.style.display = 'none';
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/amarjeet25112004@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          statusMsg.className = 'status-msg status-success';
+          statusMsg.textContent = 'Thank you! Aapka feedback submit ho gaya hai.';
+          statusMsg.style.display = 'block';
+          document.getElementById('reviewForm').reset();
+        } else {
+          throw new Error('Failed to send');
+        }
+      } catch (error) {
+        statusMsg.className = 'status-msg status-error';
+        statusMsg.textContent = 'Kuch problem aa gayi. Please thodi der baad try karein.';
+        statusMsg.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit';
+      }
+    });
+  </script>
+
+</body>
+</html>
